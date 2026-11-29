@@ -47,7 +47,99 @@
     }
   </style>
 </head>
+  <style>
+    .bava-intro-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: radial-gradient(circle at center, #0f1c3f 0%, #050b18 70%);
+        z-index: 9999;
+    }
+    .light-beam {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(100, 150, 255, 0.05), transparent);
+        animation: beamMove 4s ease-in-out infinite;
+        pointer-events: none;
+    }
+    .logo-wrapper {
+        opacity: 0;
+        transform: scale(0.8) translateY(20px);
+        animation: revealLogo 2.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+    }
+    .logo-icon {
+        width: 160px;
+        height: auto;
+        filter: drop-shadow(0 0 15px rgba(135, 206, 250, 0.4));
+        margin-bottom: 20px;
+    }
+    .logo-text {
+        font-size: 3.5rem;
+        font-weight: 700;
+        letter-spacing: 0.4em;
+        color: #ffffff;
+        background: linear-gradient(180deg, #ffffff 30%, #8fa4c7 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+    }
+    .flare-line {
+        position: absolute;
+        top: 40%;
+        left: -50%;
+        width: 200%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+        transform: rotate(-15deg);
+        opacity: 0;
+        animation: flarePass 1.5s ease-out 0.5s forwards;
+        pointer-events: none;
+    }
+    @keyframes revealLogo {
+        0% { opacity: 0; transform: scale(0.7) translateY(30px); }
+        100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes flarePass {
+        0% { transform: translateX(-100%) rotate(-15deg); opacity: 0; }
+        50% { opacity: 1; }
+        100% { transform: translateX(100%) rotate(-15deg); opacity: 0; }
+    }
+    @keyframes beamMove {
+        0%, 100% { opacity: 0.3; transform: scale(1); }
+        50% { opacity: 0.7; transform: scale(1.05); }
+    }
+</style>
+
 <body>
+  <div class="bava-intro-container">
+    <div class="light-beam"></div>
+    <div class="flare-line"></div>
+    <div class="logo-wrapper">
+        <svg class="logo-icon" viewBox="0 0 200 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M100 10L140 30L170 20L190 35L160 55L140 45L100 60L60 45L40 55L10 35L30 20L60 30L100 10Z" fill="url(#wingGradient)" stroke="#b0c4de" stroke-width="1.5"/>
+            <path d="M100 20L130 35L150 28L130 50L100 40L70 50L50 28L70 35L100 20Z" fill="#ffffff" fill-opacity="0.9"/>
+            <defs>
+                <linearGradient id="wingGradient" x1="100" y1="10" x2="100" y2="60" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#ffffff"/>
+                    <stop offset="1" stop-color="#7088b4"/>
+                </linearGradient>
+            </defs>
+        </svg>
+        <div class="logo-text">BAVA</div>
+    </div>
+</div>
+
   <main aria-label="BAVA">
     <h1 class="wordmark">BAVA</h1>
     <div class="rule" aria-hidden="true"></div>
