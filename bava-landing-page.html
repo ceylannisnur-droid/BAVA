@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071727">
+  <title>BAVA</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; margin: 0; }
+    body {
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(38, 76, 108, .30), transparent 48%),
+        linear-gradient(145deg, #061321 0%, #0b2033 52%, #071727 100%);
+      color: #f7fbff;
+      font-family: "Avenir Next", Avenir, "Segoe UI", Arial, sans-serif;
+    }
+    main { text-align: center; padding: 32px; }
+    .wordmark {
+      margin: 0;
+      font-size: clamp(4.2rem, 18vw, 10rem);
+      line-height: 1;
+      font-weight: 650;
+      letter-spacing: .19em;
+      padding-left: .19em;
+      color: #f7fbff;
+      text-shadow: 0 8px 36px rgba(0,0,0,.28);
+      animation: reveal 1.15s cubic-bezier(.2,.75,.25,1) both;
+    }
+    .rule {
+      width: 68px;
+      height: 2px;
+      margin: 30px auto 0;
+      background: linear-gradient(90deg, transparent, #9db6ca, transparent);
+      animation: fade 1.5s ease both;
+    }
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(13px); letter-spacing: .28em; }
+      to { opacity: 1; transform: translateY(0); letter-spacing: .19em; }
+    }
+    @keyframes fade { from { opacity: 0; } to { opacity: .8; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main aria-label="BAVA">
+    <h1 class="wordmark">BAVA</h1>
+    <div class="rule" aria-hidden="true"></div>
+  </main>
+</body>
+</html>
